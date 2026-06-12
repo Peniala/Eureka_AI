@@ -1,0 +1,55 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --canvas-bg: #0d0d0f;
+  --surface: #16161a;
+  --surface-hover: #1e1e24;
+  --border: #2a2a35;
+  --text: #e8e8f0;
+  --text-dim: #9999aa;
+  --muted: #6b7280;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body, #root {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--canvas-bg);
+  color: var(--text);
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+/* Dot grid canvas background */
+.canvas-bg {
+  background-color: var(--canvas-bg);
+  background-image: radial-gradient(circle, #2a2a35 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--muted); }
+
+/* Node card drag states */
+.dragging {
+  cursor: grabbing !important;
+  box-shadow: 0 16px 48px rgba(0,0,0,0.6) !important;
+  z-index: 1000 !important;
+  opacity: 0.95;
+}
+
+/* Card entrance animation */
+@keyframes cardIn {
+  from { opacity: 0; transform: translate(var(--tx), calc(var(--ty) - 8px)) scale(0.97); }
+  to   { opacity: 1; transform: translate(var(--tx), var(--ty)) scale(1); }
+}
